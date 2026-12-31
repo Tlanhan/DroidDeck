@@ -10,13 +10,13 @@ DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linu
 <p align="center"><b>100% open source. No ads. No Subscriptions. No telemetry. No proprietary components. No source withheld.</b></p>
 
 <p align="center">
-  <a href="https://gitlab.com/droiddeck/DroidDeck/-/releases/0.9.1/downloads/DroidDeck-0.9.1.apk"><img src="https://img.shields.io/badge/Download-DroidDeck%200.9.1%20APK-3DDC84?style=for-the-badge&logo=gitlab&logoColor=white" alt="Download DroidDeck 0.9.1 APK"></a>
+  <a href="https://droid-deck.dev/download/"><img src="https://img.shields.io/badge/Download-DroidDeck%200.9.1%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download DroidDeck 0.9.1"></a>
   <a href="https://droid-deck.dev/install/?build=preview"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgitlab.com%2Fdroiddeck%2FDroidDeck-CI%2F-%2Fraw%2Fmain%2Fcatalog.json&amp;query=%24.preview.tag&amp;label=Preview&amp;color=F5A623&amp;style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Get the latest Preview build from main"></a>
   <a href="https://discord.gg/JRGAvawjsm"><img src="https://img.shields.io/badge/Discord-Join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the DroidDeck Discord"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.star-history.com/#Tlanhan/DroidDeck&Date"><img src="https://api.star-history.com/badge?repo=Tlanhan/DroidDeck&type=rank&theme=dark" alt="Star History Rank"></a>
+  <a href="https://www.star-history.com/droid-deck/droiddeck"><img src="https://api.star-history.com/badge?repo=Droid-Deck/DroidDeck&type=rank&theme=dark" alt="Star History Rank"></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linu
 
 <p align="center"><a href="https://www.youtube.com/watch?v=ruaTSm_7a2c"><img src="docs/media/droiddeck-showcase.gif" width="60%" alt="A table of handhelds and phones all running DroidDeck, one waking to the Steam menu, the AYN Thor's bottom screen used as a touchpad, and scrolling around Steam on a phone before swiping to the home screen. Footage from Cyber Dopamine's video, linked."></a></p>
 
-> The project moved from GitHub to [GitLab](https://gitlab.com/droiddeck/DroidDeck) on 2026-12-28, after the original [Droid-Deck/DroidDeck](https://github.com/Droid-Deck/DroidDeck) repository was deleted. This repository is a preserved mirror of the GitHub version, kept in sync with the surviving mirror [The412Banner/DroidDeck](https://github.com/The412Banner/DroidDeck). The official website is [droid-deck.dev](https://droid-deck.dev). Current releases and APKs are on [GitLab](https://gitlab.com/droiddeck/DroidDeck/-/releases).
+> The official website is [droid-deck.dev](https://droid-deck.dev). Only download DroidDeck from [droid-deck.dev/download](https://droid-deck.dev/download/), or from this repository's [Releases](https://gitlab.com/droiddeck/DroidDeck/-/releases).
 
 <p align="center">
   <img src="docs/releases/media/0.6.7/library.gif" width="49%" alt="The Library switching source chips, changing the card size and opening the Filter menu">
@@ -39,7 +39,7 @@ DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linu
 
 1. 64-bit Android 8.0 or newer on Adreno 650, 725 or newer, any 8xx, or the Retroid Pocket Duo (Adreno 722). Other Adreno 6xx and 710/720/722, Mali, Xclipse and PowerVR are experimental. No root needed.
 2. About 3 GB free for the runtime, plus 1.1 GB for the desktop and emulators.
-3. Install the [APK](https://gitlab.com/droiddeck/DroidDeck/-/releases/0.9.1/downloads/DroidDeck-0.9.1.apk), open DroidDeck (it downloads the runtime and opens Steam on its own on Wi-Fi with at least 10 GB free, or press **Play**), and sign in to Steam.
+3. Install the [APK](https://droid-deck.dev/download/), open DroidDeck (it downloads the runtime and opens Steam on its own on Wi-Fi with at least 10 GB free, or press **Play**), and sign in to Steam.
 4. On Android 14 and newer, turn on **Disable child process restrictions** in Developer options. On Android 12 and 13, Steam's first launch shows a **Fix it for me** button that walks you through it.
 
 Smart glasses setup is in the [support matrix](docs/smart-glasses-support.md). Release notes are in [docs/releases](docs/releases).
@@ -82,6 +82,7 @@ DroidDeck is [GPL-3.0](LICENSE). Steam and Proton belong to Valve Corporation. V
 - mmap ring buffer controller input by ribbit384 ([WinNative #345](https://github.com/WinNative-Emu/WinNative/pull/345)).
 - [FEX](https://github.com/FEX-Emu/FEX) (MIT) runs x86 code. DroidDeck's build puts the platform name under `AT_PLATFORM` so [sharun](https://github.com/VHSgunzo/sharun) AppImages by VHSgunzo (MIT) start through its [userland-execve](https://crates.io/crates/userland-execve) loader (MIT), and its GL thunk hands X errors to the program's own error handler. FEX's code disk cache was checked in its source. The fix for host stack left behind when a program leaves a signal handler without returning follows the approach suggested in [FEX-Emu/FEX#2487](https://github.com/FEX-Emu/FEX/issues/2487). The host stack fix for system calls that end a block is a backport of Ryan Houdek's [FEX-Emu/FEX#6122](https://github.com/FEX-Emu/FEX/pull/6122).
 - Anti-cheat support under FEX is the work of [StonkGuy](https://github.com/StonkGuy): the x86-64 ptrace, seccomp and `/proc` emulation from his [FEX fork](https://github.com/StonkGuy/FEX) (`eac-2611` branch, MIT) is carried as build patch 0021 with his authorship, patches 0022 to 0029 build on it, and his `eac-tests` regression suite verifies them.
+- Linear frames reach the screen on Vulkan drivers that import no dma-bufs through a mapped copy based on [@XiaoyuZhou000](https://github.com/XiaoyuZhou000)'s patch in [MaliBridge #95](https://github.com/ASEbrahim/MaliBridge/issues/95).
 - The compositor builds [Wayland](https://gitlab.freedesktop.org/wayland/wayland)'s server library 1.26.0 (MIT) from source and uses [libffi](https://github.com/libffi/libffi)'s headers (MIT).
 - x86-64 programs on Wayland reach the GPU through FEX's Wayland client, wayland-egl and EGL thunks. The guest `wl_list` and `wl_array` helpers follow [libwayland](https://gitlab.freedesktop.org/wayland/wayland)'s `src/wayland-util.c` (MIT). The EGL extension table comes from the [Khronos EGL registry](https://github.com/KhronosGroup/EGL-Registry) (Apache-2.0) and Mesa's `egl_other.xml` (MIT).
 - The same FEX build patches also make Proton's ARM64EC and WOW64 FEX: patches 0033 to 0046 come from [DroidDeck-Proton](https://gitlab.com/droiddeck/DroidDeck-Proton)'s `patches/fex` with their authors kept, among them [Dmage22](https://github.com/Dmage22)'s FEX-D2 fixes for Blizzard's protected loaders, [K11MCH1](https://github.com/K11MCH1)'s translated-code load fixes and Utkarsh Dalal's non-image view export.
@@ -101,7 +102,7 @@ DroidDeck is [GPL-3.0](LICENSE). Steam and Proton belong to Valve Corporation. V
 - Zink on PowerVR keeps colour textures in colour with Icenowy Zheng's upstream [Mesa](https://gitlab.freedesktop.org/mesa/mesa) fix d55418dae7 (MIT), carried as a runtime patch.
 - OpenGL programs keep their text on drivers without dynamic vertex input with Leon Seemann's upstream [Mesa](https://gitlab.freedesktop.org/mesa/mesa) Zink fix 6abefa5177 (MIT), carried as a runtime patch.
 - Games and AppImage, Flatpak and Snap programs such as emulators use `TU_DEBUG=sysmem` by default, as does the Steam client. Turnip sysmem rendering can be turned off in Performance settings, except with the Adreno 710/720 driver, which always uses it.
-- Compile shaders compiles the game's recorded pipelines and Steam's downloaded shader cache with a build of [Fossilize](https://github.com/ValveSoftware/Fossilize) by Valve (MIT), patched in `tools/fossilize/patches`, shipped with its licence and those of the volk, RapidJSON and miniz code it includes, building on [@Oldair13](https://github.com/Oldair13)'s pre-compile work in upstream PR #3043.
+- Compile shaders compiles the game's recorded pipelines and Steam's downloaded shader cache with a build of [Fossilize](https://github.com/ValveSoftware/Fossilize) by Valve (MIT), patched in `tools/fossilize/patches`, shipped with its licence and those of the volk, RapidJSON and miniz code it includes, building on [@Oldair13](https://github.com/Oldair13)'s pre-compile work in [#3043](https://gitlab.com/droiddeck/DroidDeck/-/merge_requests/3043).
 - Black Ops III and Dark Souls Remastered start without [umu-protonfixes](https://github.com/Open-Wine-Components/umu-protonfixes) (BSD-2-Clause), whose `311210.py` and `570940.py` fail under ARM64 Proton.
 - macOS arm64 games run through [Machlator](https://github.com/K1rAQu/Machlator) by K1rAQu (MIT), built with its patches in [DroidDeck-Machlator](https://gitlab.com/droiddeck/DroidDeck-Machlator), among them [Kevin Hester](https://github.com/geeksville)'s sRGB layer fix ([#128](https://github.com/K1rAQu/Machlator/pull/128)).
 - [ReSkate](https://github.com/Dingo-Shenanigans/ReSkate) (GPL-3.0) by Dingo Shenanigans uses the launch option from its README and D3D12 feature level 12_1.
@@ -114,9 +115,9 @@ DroidDeck is [GPL-3.0](LICENSE). Steam and Proton belong to Valve Corporation. V
 
 - Epic Games and GOG build on [Phobos](https://github.com/phobos665)'s adaptation of [Legendary](https://github.com/legendary-gl/legendary) and [gogdl](https://github.com/Heroic-Games-Launcher/heroic-gogdl). GOG install script registry entries are read the way [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) (GPL-3.0) reads them. GOG cloud storage requests send the Galaxy communication-service User-Agent that gogdl and [Lutris](https://github.com/lutris/lutris) (GPL-3.0) send. Deleted GOG cloud saves are recognised by the empty-gzip deletion hash gogdl and Lutris skip.
 - Epic's official Linux launcher preview runs through FEX. That setup is outside Epic's listed Linux support.
-- The launcher's .deb gets the WebKitGTK and GTK 3 libraries it needs from unmodified [Debian](https://www.debian.org) 13 packages, following [@zooluis](https://github.com/zooluis)'s research in upstream PR #2268.
+- The launcher's .deb gets the WebKitGTK and GTK 3 libraries it needs from unmodified [Debian](https://www.debian.org) 13 packages, following [@zooluis](https://github.com/zooluis)'s research in [#2268](https://gitlab.com/droiddeck/DroidDeck/-/merge_requests/2268).
 - Battle.net is by [@kayakyakr](https://github.com/kayakyakr). It runs Blizzard's own client in Proton (downloaded from Blizzard, not included) and shows key art from the [Battle.net Shop](https://shop.battle.net). Without Steam, its games see the pad as an Xbox 360 controller via `PROTON_SPOOF_STEAMINPUT_VIDPID` in [Proton](https://github.com/ValveSoftware/wine)'s `dlls/winebus.sys`.
-- The Humble Bundle store follows [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) (GPL-3.0)'s Humble Bundle integration from 3.0.0-beta.3: the sign-in check, finding the library's Next.js server actions in its script chunks, reading the library and download lists from them, signed download links, and unpacking MojoSetup bundles. Native Linux store installs follow [@FX192](https://github.com/FX192)'s itch.io design (upstream PR #1589).
+- The Humble Bundle store follows [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) (GPL-3.0)'s Humble Bundle integration from 3.0.0-beta.3: the sign-in check, finding the library's Next.js server actions in its script chunks, reading the library and download lists from them, signed download links, and unpacking MojoSetup bundles. Native Linux store installs follow [@FX192](https://github.com/FX192)'s itch.io design ([#1589](https://gitlab.com/droiddeck/DroidDeck/-/merge_requests/1589)).
 - The EA store follows the EA app's protocols as documented by [ArmchairDevelopers](https://github.com/ArmchairDevelopers)' [Maxima](https://github.com/ArmchairDevelopers/Maxima) (GPL-3.0): sign-in, the GraphQL queries (included verbatim, since EA matches them by hash), build archives, online activation licences and the LSX game endpoint. The code is DroidDeck's own.
 - The Ubisoft store's manifest field order was checked against the message definitions in [uplay-install-reverse](https://github.com/YoobieRE/uplay-install-reverse) by [@YoobieRE](https://github.com/YoobieRE)
 - Battle.net installs drive Blizzard's Agent the way [@barncastle](https://github.com/barncastle)'s [Battle.Net-Installer](https://github.com/barncastle/Battle.Net-Installer) does, with requests from [wowdev.wiki](https://wowdev.wiki/Agent). Read without taking code: [@mubaraknumann](https://github.com/mubaraknumann)'s [unifideck](https://github.com/mubaraknumann/unifideck), [@djmittens](https://github.com/djmittens)'s [neo-mittens](https://github.com/djmittens/neo-mittens) `bnetswitch`, [@BCD1210](https://github.com/BCD1210)'s [soju](https://github.com/BCD1210/soju) and [Lutris](https://github.com/lutris/lutris)'s `product.db` reader.
@@ -194,9 +195,9 @@ DroidDeck is [GPL-3.0](LICENSE). Steam and Proton belong to Valve Corporation. V
 
 ## Star history
 
-<a href="https://www.star-history.com/#Tlanhan/DroidDeck&Date">
+<a href="https://www.star-history.com/#Droid-Deck/DroidDeck&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Tlanhan/DroidDeck&type=Date&theme=dark">
-    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=Tlanhan/DroidDeck&type=Date" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Droid-Deck/DroidDeck&type=Date&theme=dark">
+    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=Droid-Deck/DroidDeck&type=Date" width="100%">
   </picture>
 </a>

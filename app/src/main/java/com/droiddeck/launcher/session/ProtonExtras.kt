@@ -24,6 +24,7 @@ object ProtonExtras {
     private const val RELEASE_PAGE_SIZE = 15
     private const val RELEASES = "https://api.github.com/repos/%s/releases?per_page=$RELEASE_PAGE_SIZE&page=%d"
     private const val RELEASE_PAGES = 5
+    private const val REPOSITORY = "https://api.github.com/repos/%s"
     private const val RELEASE_TAG = "https://api.github.com/repos/%s/releases/tags/%s"
     const val CHECK_EVERY_MS = 60L * 60 * 1000
     @Volatile
@@ -86,9 +87,9 @@ object ProtonExtras {
     /** The newest ARM64 DroidDeck-Proton folder: steam-compatibility's pick for its own Proton. */
     fun newestOwn(context: Context): String? = installed(context, tools.first { it.id == OWN })
 
-    /** Every installed ARM64 DroidDeck-Proton build folder. */
-    fun ownBuildDirs(context: Context): List<File> =
-        installedAll(context, tools.first { it.id == OWN }).map { File(toolsDir(context), it) }
+    /** Every installed Proton build that runs in the Linux userland, where the SD card's folders are shown. */
+    fun glibcBuildDirs(context: Context): List<File> =
+        tools.filter { it.id != BIONIC }.flatMap { installedAll(context, it) }.distinct().map { File(toolsDir(context), it) }
 
     /** DroidDeck-Bionic counts only without proot: with proot its launches fall back to DroidDeck-Proton. */
     fun ownProtonInstalled(context: Context): Boolean =
@@ -648,7 +649,7 @@ object ProtonExtras {
                 unqueue(context, tool)
                 record(context, tool, placed, asset.tag)
                 if (tool.id in REPLACED) replaceOlder(context, tool)
-                if (tool.id == OWN) ProtonOnCard.follow(context)
+                if (tool.id != BIONIC) ProtonOnCard.follow(context)
                 // SessionService fetches these in the background once startup reaches the service.
                 // The optional network fetch should not hold the startup worker or its install lock.
                 if (!startingSession && EsyncPacks.enabled(context)) EsyncPacks.fetchInBackground(context, root)
@@ -700,8 +701,9 @@ object ProtonExtras {
         }
     }): ReleaseFetch? = releasesResult(tool, fetch, stopAtStable = false)
 
-    internal fun releaseGone(tool: Tool, tag: String): Boolean =
-        Downloader.gone(RELEASE_TAG.format(Locale.ROOT, tool.repo, java.net.URLEncoder.encode(tag, "UTF-8").replace("+", "%20"))) == true
+    internal fun releaseGone(tool: Tool, tag: String, gone: (String) -> Boolean? = Downloader::gone): Boolean =
+        gone(RELEASE_TAG.format(Locale.ROOT, tool.repo, java.net.URLEncoder.encode(tag, "UTF-8").replace("+", "%20"))) == true &&
+            gone(REPOSITORY.format(Locale.ROOT, tool.repo)) == false
 
     private fun releasesResult(tool: Tool, fetch: (Int) -> JSONArray?, stopAtStable: Boolean): ReleaseFetch? {
         val all = fetch(1) ?: return null
